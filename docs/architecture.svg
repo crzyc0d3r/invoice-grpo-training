@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="807" height="943" viewBox="0 0 807 943" role="img" aria-labelledby="title description">
+  <title id="title">Invoice GRPO training · Architecture and data flow</title>
+  <desc id="description">Synthetic invoice prompts → Training JSONL: 200. Synthetic invoice prompts → Held-out JSONL: 50. Training JSONL: 200 → Native Qwen3-8B group sampling. Native Qwen3-8B group sampling → JSON parse + schema reward. JSON parse + schema reward → GRPO optimizer step. GRPO optimizer step → Sync weights and reset prompt cache. Sync weights and reset prompt cache → Native Qwen3-8B group sampling. Held-out JSONL: 50 → Explicit live evaluation. Explicit live evaluation → JSON parse + schema reward. Four fixed local examples → Offline reward walkthrough. Offline reward walkthrough → HTML + JSON report.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="805" height="941" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M287.7,68.3 C295.59,78.73 304.43,90.41 312.81,101.48" class="edge-bg"/><path d="M287.7,68.3 C295.59,78.73 304.43,90.41 312.81,101.48" class="edge"/><polygon class="arrow" points="315.6,99.19 318.94,109.58 309.85,103.54"/></g>
+    <g class="gray"><path d="M232.28,68.23 C222.38,81.23 212.61,96.89 207.5,113 198.36,141.8 198.36,152.19 207.5,180.99 211.17,192.57 217.25,203.92 224.06,214.21" class="edge-bg"/><path d="M232.28,68.23 C222.38,81.23 212.61,96.89 207.5,113 198.36,141.8 198.36,152.19 207.5,180.99 211.17,192.57 217.25,203.92 224.06,214.21" class="edge"/><polygon class="arrow" points="226.96,212.08 230,222.56 221.09,216.26"/></g>
+    <g class="gray"><path d="M472.84,159.17 C568.1,170.27 688.02,190.82 722.5,225.99 769.97,274.42 750.5,308.17 750.5,375.99 750.5,375.99 750.5,375.99 750.5,616 750.5,712.42 481.07,785.11 301.22,822.9" class="edge-bg"/><path d="M472.84,159.17 C568.1,170.27 688.02,190.82 722.5,225.99 769.97,274.42 750.5,308.17 750.5,375.99 750.5,375.99 750.5,375.99 750.5,616 750.5,712.42 481.07,785.11 301.22,822.9" class="edge"/><polygon class="arrow" points="302.02,826.42 291.2,824.98 300.55,819.36"/></g>
+    <g class="gray"><path d="M140.15,814.67 C136.92,760.2 137.16,657.17 175.5,581 181.93,568.21 191.22,556.36 201.34,545.88" class="edge-bg"/><path d="M140.15,814.67 C136.92,760.2 137.16,657.17 175.5,581 181.93,568.21 191.22,556.36 201.34,545.88" class="edge"/><polygon class="arrow" points="198.52,543.59 208.42,538.99 203.55,548.76"/></g>
+    <g class="gray"><path d="M280.36,536.33 C285.22,546.5 290.54,557.62 295.6,568.2" class="edge-bg"/><path d="M280.36,536.33 C285.22,546.5 290.54,557.62 295.6,568.2" class="edge"/><polygon class="arrow" points="298.7,566.33 299.89,577.17 292.19,569.44"/></g>
+    <g class="gray"><path d="M318.66,649.26 C318.99,658.73 319.35,669.27 319.71,679.55" class="edge-bg"/><path d="M318.66,649.26 C318.99,658.73 319.35,669.27 319.71,679.55" class="edge"/><polygon class="arrow" points="323.31,679.42 320.07,689.84 316.11,679.67"/></g>
+    <g class="gray"><path d="M265.67,770.32 C248.36,781.9 229.09,794.78 211.07,806.82" class="edge-bg"/><path d="M265.67,770.32 C248.36,781.9 229.09,794.78 211.07,806.82" class="edge"/><polygon class="arrow" points="213.28,809.68 202.71,812.41 209.27,803.69"/></g>
+    <g class="gray"><path d="M262.5,294.25 C262.5,304.98 262.5,317.09 262.5,328.63" class="edge-bg"/><path d="M262.5,294.25 C262.5,304.98 262.5,317.09 262.5,328.63" class="edge"/><polygon class="arrow" points="266.1,328.57 262.5,338.87 258.89,328.57"/></g>
+    <g class="gray"><path d="M262.5,411.46 C262.5,422 262.5,433.89 262.5,445.38" class="edge-bg"/><path d="M262.5,411.46 C262.5,422 262.5,433.89 262.5,445.38" class="edge"/><polygon class="arrow" points="266.1,445.36 262.5,455.66 258.89,445.36"/></g>
+    <g class="gray"><path d="M554.85,294.25 C552.93,303.83 550.8,314.51 548.72,324.9" class="edge-bg"/><path d="M554.85,294.25 C552.93,303.83 550.8,314.51 548.72,324.9" class="edge"/><polygon class="arrow" points="552.27,325.51 546.72,334.91 545.2,324.1"/></g>
+    <g class="gray"><path d="M542.58,415.32 C543.77,426.25 545.09,438.34 546.34,449.79" class="edge-bg"/><path d="M542.58,415.32 C543.77,426.25 545.09,438.34 546.34,449.79" class="edge"/><polygon class="arrow" points="549.91,449.29 547.45,459.92 542.75,450.07"/></g>
+    <g class="ink"><rect class="node" x="111" y="0" width="303" height="68" rx="14"/><circle class="well" cx="142" cy="34" r="20"/><use xlink:href="#i-grid" transform="translate(128.8,20.8) scale(.55)"/><text x="283.5" y="40" class="main">Synthetic invoice prompts</text></g>
+    <g class="violet"><rect class="node" x="220.5" y="113" width="252" height="68" rx="14"/><circle class="well" cx="251.5" cy="147" r="20"/><use xlink:href="#i-tune" transform="translate(238.3,133.8) scale(.55)"/><text x="367.5" y="153" class="main">Training JSONL: 200</text></g>
+    <g class="green"><rect class="node" x="138.5" y="225.99" width="248" height="68" rx="14"/><circle class="well" cx="169.5" cy="259.99" r="20"/><use xlink:href="#i-bars" transform="translate(156.3,246.79) scale(.55)"/><text x="283.5" y="265.99" class="main">Held-out JSONL: 50</text></g>
+    <g class="violet"><rect class="node" x="0" y="815" width="287" height="76" rx="14"/><circle class="well" cx="31" cy="853" r="20"/><use xlink:href="#i-chip" transform="translate(17.8,839.8) scale(.55)"/><text x="164.5" y="847.5" class="main">Native Qwen3-8B group</text><text x="164.5" y="870.5" class="main">sampling</text></g>
+    <g class="violet"><rect class="node" x="130" y="460" width="265" height="76" rx="14"/><circle class="well" cx="161" cy="498" r="20"/><use xlink:href="#i-scale" transform="translate(147.8,484.8) scale(.55)"/><text x="283.5" y="492.5" class="main">JSON parse + schema</text><text x="283.5" y="515.5" class="main">reward</text></g>
+    <g class="violet"><rect class="node" x="188.5" y="581" width="258" height="68" rx="14"/><circle class="well" cx="219.5" cy="615" r="20"/><use xlink:href="#i-tune" transform="translate(206.3,601.8) scale(.55)"/><text x="338.5" y="621" class="main">GRPO optimizer step</text></g>
+    <g class="green"><rect class="node" x="184" y="694" width="275" height="76" rx="14"/><circle class="well" cx="215" cy="732" r="20"/><use xlink:href="#i-db" transform="translate(201.8,718.8) scale(.55)"/><text x="342.5" y="726.5" class="main">Sync weights and reset</text><text x="342.5" y="749.5" class="main">prompt cache</text></g>
+    <g class="violet"><rect class="node" x="128" y="342.99" width="269" height="68" rx="14"/><circle class="well" cx="159" cy="376.99" r="20"/><use xlink:href="#i-scale" transform="translate(145.8,363.79) scale(.55)"/><text x="283.5" y="382.99" class="main">Explicit live evaluation</text></g>
+    <g class="ink"><rect class="node" x="413.5" y="225.99" width="296" height="68" rx="14"/><circle class="well" cx="444.5" cy="259.99" r="20"/><use xlink:href="#i-doc" transform="translate(431.3,246.79) scale(.55)"/><text x="582.5" y="265.99" class="main">Four fixed local examples</text></g>
+    <g class="violet"><rect class="node" x="438" y="338.99" width="201" height="76" rx="14"/><circle class="well" cx="469" cy="376.99" r="20"/><use xlink:href="#i-scale" transform="translate(455.8,363.79) scale(.55)"/><text x="559.5" y="371.49" class="main">Offline reward</text><text x="559.5" y="394.49" class="main">walkthrough</text></g>
+    <g class="ink"><rect class="node" x="422" y="464" width="259" height="68" rx="14"/><circle class="well" cx="453" cy="498" r="20"/><use xlink:href="#i-bars" transform="translate(439.8,484.8) scale(.55)"/><text x="572.5" y="504" class="main">HTML + JSON report</text></g>
+  </g>
+</svg>

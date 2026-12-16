@@ -2,7 +2,7 @@
 
 Build a prompts-only invoice extraction dataset, score model completions with a
 three-level JSON reward, and connect the task to a native Fireworks GRPO training
-loop for Qwen3-8B. The local walkthrough runs without API keys or GPUs and produces
+loop for Qwen3-8B. The [local walkthrough](#local-run) runs without API keys or GPUs and produces
 an HTML report. Remote training is an explicit separate command.
 
 The reward gives 0 for invalid JSON, 0.5 for valid JSON with a schema mismatch,
@@ -26,20 +26,7 @@ values are correct.** Plausible but fabricated invoice fields can earn full rewa
 | `requirements.txt` | Local dependency. |
 | `requirements-native.txt` | Additional pinned cookbook and inference dependencies for remote execution. |
 
-```mermaid
-flowchart LR
-    D[Synthetic invoice prompts] --> T[Training JSONL: 200]
-    D --> E[Held-out JSONL: 50]
-    T --> G[Native Qwen3-8B group sampling]
-    G --> R[JSON parse + schema reward]
-    R --> U[GRPO optimizer step]
-    U --> W[Sync weights and reset prompt cache]
-    W --> G
-    E --> V[Explicit live evaluation]
-    V --> R
-    F[Four fixed local examples] --> L[Offline reward walkthrough]
-    L --> H[HTML + JSON report]
-```
+![Invoice GRPO training · Architecture and data flow](docs/architecture.svg)
 
 ## Local run
 
